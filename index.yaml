@@ -790,6 +790,16 @@ entries:
     version: 0.2.0
   unifi-controller:
   - apiVersion: v2
+    appVersion: v10.6.101
+    created: "2026-08-31T14:57:38.881293172Z"
+    description: A Helm Chart for the UniFi WiFi Controller
+    digest: dc870e783cd9e26454c6483b85d75dce24c3a6ffd3df3483b356ef044871f684
+    name: unifi-controller
+    type: application
+    urls:
+    - https://github.com/frittenlab/helm-charts/releases/download/unifi-controller-0.6.3/unifi-controller-0.6.3.tgz
+    version: 0.6.3
+  - apiVersion: v2
     appVersion: v10.0.160
     created: "2025-12-09T17:52:11.269425942Z"
     description: A Helm Chart for the UniFi WiFi Controller
@@ -1791,4 +1801,4 @@ entries:
     urls:
     - https://github.com/frittenlab/helm-charts/releases/download/vertical-pod-autoscaler-1.2.0/vertical-pod-autoscaler-1.2.0.tgz
     version: 1.2.0
-generated: "2026-06-30T16:40:12.505476361Z"
+generated: "2026-08-31T14:57:38.882070966Z"
