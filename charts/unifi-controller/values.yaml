@@ -71,6 +71,42 @@ ingress:
   #      - chart-example.local
 
 
+# Gateway API HTTPRoute configuration
+httproute:
+  # -- Enable a Gateway API HTTPRoute attaching to an existing Gateway.
+  # This chart does not create a Gateway, it only attaches to an existing one
+  # via parentRefs. Requires the Gateway API CRDs to be installed.
+  enabled: false
+
+  # -- Annotations to add to the HTTPRoute resource
+  annotations: {}
+
+  # -- Additional labels for the HTTPRoute resource
+  additionalLabels: {}
+
+  # -- Port of the Service to route traffic to (8443 is the UniFi web UI)
+  backendport: 8443
+
+  # -- Existing Gateways to attach this route to (not created by this chart)
+  parentRefs: []
+    # - name: my-gateway
+    #   # -- Namespace of the Gateway, defaults to the route's namespace
+    #   namespace: my-gateway-namespace
+    #   # -- Section (listener) of the Gateway to attach to
+    #   sectionName: https
+
+  # -- Hostnames the route should match
+  hostnames:
+    - chart-example.local
+
+  # -- Rules of the route, see
+  # https://gateway-api.sigs.k8s.io/api-types/httproute/
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+
 # Persistent VolumeClaim configuration
 persistentVolumeClaim:
 
