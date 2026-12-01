@@ -1,6 +1,6 @@
 # generic
 
-![Version: 7.6.0](https://img.shields.io/badge/Version-7.6.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square)
+![Version: 7.7.0](https://img.shields.io/badge/Version-7.7.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square)
 
 A chart for generic applications. Use this if you need to deploy something without wanting to build a fully fledged new helm chart.
 
@@ -64,6 +64,27 @@ configMap:
           - bar
 ```
 
+### httproute
+
+Deploys a [Gateway API](https://gateway-api.sigs.k8s.io/) `HTTPRoute` for the chart's Service. It attaches to an **existing** `Gateway` via `parentRefs`; the chart does not create a Gateway. Requires the Gateway API CRDs to be installed.
+
+```yaml
+httproute:
+  enabled: true
+  backendport: 80
+  parentRefs:
+    - name: my-gateway
+      namespace: gateway-namespace
+      sectionName: https
+  hostnames:
+    - chart-example.local
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+```
+
 ### additionalObjects
 
 If you want to add additional objects you can deploy them with `additionalObjects`:
@@ -121,6 +142,13 @@ additionalObjects:
 | ingress.hosts[0].paths[0] | object | `{"path":"/","servicePortName":"http"}` | URL path |
 | ingress.hosts[0].paths[0].servicePortName | string | `"http"` | Name of the target port on the service |
 | ingress.tls | list | `[]` |  |
+| httproute.additionalLabels | object | `{}` | Additional labels for the HTTPRoute resource |
+| httproute.annotations | object | `{}` | Annotations to add to the HTTPRoute resource |
+| httproute.backendport | int | `80` | Port of the Service to route traffic to |
+| httproute.enabled | bool | `false` | Enable a Gateway API HTTPRoute. It only attaches to an existing Gateway via parentRefs, the chart does not create a Gateway. |
+| httproute.hostnames | list | `["chart-example.local"]` |  |
+| httproute.parentRefs | list | `[]` | Existing Gateways to attach this route to. The Gateway is not created by this chart. |
+| httproute.rules | list | `[{"matches":[{"path":{"type":"PathPrefix","value":"/"}}]}]` |  |
 | initContainers | list | `[]` |  |
 | labels | object | `{}` | Labels to add to all resources |
 | livenessProbe.httpGet | object | `{"path":"/","port":"http"}` | Set `httpGet: ~` to deactivate |

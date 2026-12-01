@@ -156,15 +156,25 @@ ingress:
   tls: []
 
 httproute:
-  ## -- Enable or disable gateway api httproute
+  ## -- Enable a Gateway API HTTPRoute attaching to an existing Gateway
   enabled: false
 
+  # -- Annotations to add to the HTTPRoute resource
+  annotations: {}
+
+  # -- Additional labels for the HTTPRoute resource
+  additionalLabels: {}
+
+  # -- Port of the Service to route traffic to
   backendport: 80
 
-  parentRefs:
-  - name: ~
-    namespace:
-    sectionName: ~
+  # -- Existing Gateways to attach this route to (not created by this chart)
+  parentRefs: []
+    # - name: my-gateway
+    #   # -- Namespace of the Gateway, defaults to the route's namespace
+    #   namespace: my-gateway-namespace
+    #   # -- Section (listener) of the Gateway to attach to
+    #   sectionName: http
 
   hostnames:
   - chart-example.local

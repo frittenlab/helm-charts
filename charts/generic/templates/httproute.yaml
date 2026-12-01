@@ -1,4 +1,7 @@
 {{- if .Values.httproute.enabled -}}
+{{- if not .Values.httproute.parentRefs }}
+{{- fail "httproute.parentRefs must reference an existing Gateway when httproute.enabled is true, this chart does not create a Gateway itself" }}
+{{- end }}
 {{- $servicePort := .Values.httproute.backendport -}}
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
@@ -6,14 +9,29 @@ metadata:
   name: {{ include "generic.fullname" . }}
   labels:
     {{- include "generic.labels" . | nindent 4 }}
+    {{- with .Values.httproute.additionalLabels }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
   {{- with .Values.httproute.annotations }}
   annotations:
     {{- toYaml . | nindent 4 }}
   {{- end }}
 spec:
   parentRefs:
-    {{- with .Values.httproute.parentRefs }}
-      {{- toYaml . | nindent 4 }}
+    {{- range .Values.httproute.parentRefs }}
+    - name: {{ required "httproute.parentRefs[].name must reference an existing Gateway" .name }}
+      {{- with .namespace }}
+      namespace: {{ . }}
+      {{- end }}
+      {{- with .sectionName }}
+      sectionName: {{ . }}
+      {{- end }}
+      {{- with .group }}
+      group: {{ . }}
+      {{- end }}
+      {{- with .kind }}
+      kind: {{ . }}
+      {{- end }}
     {{- end }}
   {{- with .Values.httproute.hostnames }}
   hostnames:
@@ -21,14 +39,15 @@ spec:
   {{- end }}
   rules:
     {{- range .Values.httproute.rules }}
-    {{- with .matches }}
-    - matches:
+    -
+      {{- with .matches }}
+      matches:
       {{- toYaml . | nindent 8 }}
-    {{- end }}
-    {{- with .filters }}
+      {{- end }}
+      {{- with .filters }}
       filters:
       {{- toYaml . | nindent 8 }}
-    {{- end }}
+      {{- end }}
       backendRefs:
         - name: {{ include "generic.fullname" $ }}
           port: {{ $servicePort }}
