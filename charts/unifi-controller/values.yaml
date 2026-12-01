@@ -3,7 +3,7 @@
 image:
   repository: frittenbude/unifi
   pullPolicy: IfNotPresent
-  tag: "v10.6.101"
+  tag: "v10.6.109"
 
 serviceAccount:
   # Specifies whether a service account should be created
