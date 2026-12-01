@@ -123,6 +123,16 @@ entries:
     version: 0.1.0
   generic:
   - apiVersion: v2
+    created: "2026-12-01T16:30:36.385996723Z"
+    description: A chart for generic applications. Use this if you need to deploy
+      something without wanting to build a fully fledged new helm chart.
+    digest: 407dab3672ae17e3fec6b3a83c6ae2237d2fda4be63f5ca576ba628442078873
+    name: generic
+    type: application
+    urls:
+    - https://github.com/frittenlab/helm-charts/releases/download/generic-7.7.0/generic-7.7.0.tgz
+    version: 7.7.0
+  - apiVersion: v2
     created: "2025-12-19T09:48:56.351170972Z"
     description: A chart for generic applications. Use this if you need to deploy
       something without wanting to build a fully fledged new helm chart.
@@ -1801,4 +1811,4 @@ entries:
     urls:
     - https://github.com/frittenlab/helm-charts/releases/download/vertical-pod-autoscaler-1.2.0/vertical-pod-autoscaler-1.2.0.tgz
     version: 1.2.0
-generated: "2026-08-31T14:57:38.882070966Z"
+generated: "2026-12-01T16:30:36.386117945Z"
